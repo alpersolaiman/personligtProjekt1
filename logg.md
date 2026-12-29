@@ -28,5 +28,7 @@
 - Beslut: try ligger inne i loopen, så att en trasig sida inte stoppar mätningen av de andra.
 - Strul: Docker Desktop var inte igång. Fel värde i .env gav misslyckad inloggning. Blandade ihop kolumnen id med Python-variabeln target_id.
 
-## 2026-12-29 (16.10)
-- 
+## 2026-12-29 (ca 1 h 35 min hittills, 16:03–18:23 med 45 min paus)
+- Gjort: Probern sparar både lyckade och misslyckade besök i databasen. Delade upp koden i probe() och main(). Skrev det första testet med pytest.
+- Beslut: probe() besöker sidan och returnerar resultatet, medan main() sparar det. Då går mätningen att testa utan databas. Kod 200–299 räknas som lyckat.
+- Strul: Fel indrag lade INSERT utanför loopen, så bara den sista sidan hade sparats, utan felmeddelande. Ett fel kolumnnamn i SQL-texten stoppade en körning mitt i, eftersom except bara fångar nätverksfel.

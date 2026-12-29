@@ -22,12 +22,14 @@ def probe(url):
 
 def main():
 
-        with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
-            rows = conn.execute("SELECT id, url FROM website_targets WHERE is_active").fetchall()
+    with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+        rows = conn.execute(
+            "SELECT id, url FROM website_targets WHERE is_active"
+        ).fetchall()
 
-        for target_id, url in rows:
-            succeeded, duration_ms, status_code, error = probe(url)
-            print(url, succeeded, duration_ms, status_code, error)
+    for target_id, url in rows:
+        succeeded, duration_ms, status_code, error = probe(url)
+        print(url, succeeded, duration_ms, status_code, error)
 
         with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
             conn.execute(
@@ -35,7 +37,6 @@ def main():
                 (target_id, succeeded, duration_ms, status_code, error),
             )
 
+
 if __name__ == "__main__":
-    main()  
-
-
+    main()
